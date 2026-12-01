@@ -1,0 +1,105 @@
+<Window x:Class="PeblarApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Peblar Charger" Height="720" Width="760" MinWidth="620"
+        Closing="Window_Closing">
+    <DockPanel Margin="12">
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem><TextBlock x:Name="StatusText" Text="Not connected"/></StatusBarItem>
+        </StatusBar>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <GroupBox Header="Connection">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="IP / host:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox x:Name="HostBox" Grid.Column="1" Margin="0,0,12,0" VerticalContentAlignment="Center"/>
+                        <TextBlock Text="API token:" Grid.Column="2" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <PasswordBox x:Name="TokenBox" Grid.Column="3" Margin="0,0,12,0" VerticalContentAlignment="Center"/>
+                        <Button x:Name="ConnectButton" Grid.Column="4" Content="Connect" Click="Connect_Click" Margin="0"/>
+                    </Grid>
+                </GroupBox>
+
+                <GroupBox Header="Charger">
+                    <UniformGrid Columns="4">
+                        <TextBlock x:Name="SysModel"/>
+                        <TextBlock x:Name="SysSerial"/>
+                        <TextBlock x:Name="SysFirmware"/>
+                        <TextBlock x:Name="SysUptime"/>
+                        <TextBlock x:Name="SysApi"/>
+                        <TextBlock x:Name="SysWifi"/>
+                        <TextBlock x:Name="SysPhases"/>
+                        <TextBlock x:Name="SysErrors"/>
+                    </UniformGrid>
+                </GroupBox>
+
+                <GroupBox Header="Charging status">
+                    <UniformGrid Columns="2">
+                        <TextBlock x:Name="EvState" FontWeight="Bold" FontSize="16"/>
+                        <TextBlock x:Name="EvLock"/>
+                        <TextBlock x:Name="EvLimit"/>
+                        <TextBlock x:Name="EvActual"/>
+                        <TextBlock x:Name="EvSource" Grid.ColumnSpan="2"/>
+                    </UniformGrid>
+                </GroupBox>
+
+                <GroupBox Header="Meter">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="1" Text="Phase 1" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="2" Text="Phase 2" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="3" Text="Phase 3" FontWeight="Bold"/>
+                        <TextBlock Grid.Row="1" Text="Current"/>
+                        <TextBlock Grid.Row="2" Text="Voltage"/>
+                        <TextBlock Grid.Row="3" Text="Power"/>
+                        <TextBlock x:Name="I1" Grid.Row="1" Grid.Column="1"/>
+                        <TextBlock x:Name="I2" Grid.Row="1" Grid.Column="2"/>
+                        <TextBlock x:Name="I3" Grid.Row="1" Grid.Column="3"/>
+                        <TextBlock x:Name="V1" Grid.Row="2" Grid.Column="1"/>
+                        <TextBlock x:Name="V2" Grid.Row="2" Grid.Column="2"/>
+                        <TextBlock x:Name="V3" Grid.Row="2" Grid.Column="3"/>
+                        <TextBlock x:Name="P1" Grid.Row="3" Grid.Column="1"/>
+                        <TextBlock x:Name="P2" Grid.Row="3" Grid.Column="2"/>
+                        <TextBlock x:Name="P3" Grid.Row="3" Grid.Column="3"/>
+                        <TextBlock x:Name="MeterTotals" Grid.Row="4" Grid.ColumnSpan="4" Margin="0,6,0,0"/>
+                    </Grid>
+                </GroupBox>
+
+                <GroupBox x:Name="ControlBox" Header="Control (requires ReadWrite access mode)">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Text="Current limit:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="SliderValue" DockPanel.Dock="Right" Width="50" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <Slider x:Name="LimitSlider" Minimum="6" Maximum="32" TickFrequency="1" IsSnapToTickEnabled="True"
+                                    TickPlacement="BottomRight" Value="16" ValueChanged="LimitSlider_ValueChanged"/>
+                        </DockPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button x:Name="ApplyButton" Content="Apply limit" Click="Apply_Click"/>
+                            <Button x:Name="PauseButton" Content="Pause charging (0 A)" Click="Pause_Click"/>
+                            <CheckBox x:Name="Force1PhaseBox" Content="Force 1 phase" VerticalAlignment="Center" Margin="12,0,6,0"/>
+                            <Button x:Name="PhaseButton" Content="Apply phase" Click="Phase_Click"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="RFID token or name:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBox x:Name="RfidBox" Width="200" Margin="0,0,6,0" VerticalContentAlignment="Center"/>
+                            <CheckBox x:Name="RfidIsName" Content="is a name/alias" IsChecked="True" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Button x:Name="AuthButton" Content="(De)authorize session" Click="Authorize_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
